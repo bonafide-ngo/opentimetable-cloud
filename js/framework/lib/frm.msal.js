@@ -121,7 +121,7 @@ frm.msal.login = function () {
         .then(async response => {
             await frm.msal.handleResponse(response, true);
         })
-        .catch(e => {
+        .catch(async e => {
             switch (e.errorCode) {
                 case 'interaction_in_progress':
                     frm.modal.information(frm.label.getStatic('information-masal-interaction-in-progress'));
@@ -136,10 +136,14 @@ frm.msal.login = function () {
                 case 'user_cancelled':
                     frm.ss.engine.load(frm.config.url.home);
                     break;
-                case 'no_account_error': // Microsoft had a glitch finding the account
                 case 'block_nested_popups':
-                    // Request blocked form within a popup or iframe
-                    // Reload with no history
+                    frm.modal.information(frm.label.getStatic('information-msal-nested-popup'));
+                    break;
+                case 'no_account_error':
+                case 'no_token_request_cache_error':
+                    // Stale cache or account not found, clear and reload
+                    await clearMsalCache();
+                    // Reload after Microsoft fails to resolve the account
                     window.location.reload();
                     break;
                 case 'interaction_required':
@@ -148,12 +152,25 @@ frm.msal.login = function () {
                     frm.modal.confirm(frm.label.getStatic('confirm-msal-interaction-required'), function () {
                         frm.msal.logout(true);
                     });
+                case 'monitor_window_timeout':
+                    frm.modal.information(frm.label.getStatic('information-msal-timeout'));
                     break;
                 default:
                     frm.msal.exception('frm.msal.login', e);
                     break;
             }
         });
+
+    async function clearMsalCache() {
+        try {
+            await frm.msal.instance.clearCache();
+            frm.crypto.removeCookie(frm.config.cookie.property.msal.id);
+            frm.crypto.removeCookie(frm.config.cookie.property.msal.access);
+            window.location.reload();
+        } catch (e) {
+            frm.msal.exception('frm.msal.login.clearCache', e);
+        }
+    }
 }
 
 /**
@@ -267,10 +284,11 @@ frm.msal.getAccessToken = async function () {
                             case 'user_cancelled':
                                 frm.ss.engine.load(frm.config.url.home);
                                 break;
-                            case 'no_account_error': // Microsoft had a glitch finding the account
                             case 'block_nested_popups':
-                                // Request blocked form within a popup or iframe
-                                // Reload with no history
+                                frm.modal.information(frm.label.getStatic('information-msal-nested-popup'));
+                                break;
+                            case 'no_account_error': // Microsoft had a glitch finding the account
+                                // Reload after Microsoft fails to resolve the account
                                 window.location.reload();
                                 break;
                             case 'interaction_required':

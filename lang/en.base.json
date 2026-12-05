@@ -88,6 +88,8 @@
         "information-ie": "The browser IE (Internet Explorer) is deprecated and no longer fully supported.<br>Please upgrade to a current browser to use the application",
         "information-masal-interaction-in-progress": "Please use the authentication window that is already open",
         "information-masal-popup-window-error": "Please allow popups (or disable popup-blockers) to authenticate",
+        "information-msal-nested-popup": "Sign-in must be started from the main app window. Close this authentication window, return to the app, and try again",
+        "information-msal-timeout": "We couldn't complete sign-in because it took too long to receive a response.<br>Please check your connection and try again",
         "information-no-classes": "Tutorial and practical classes may not show. Please contact the relevant academic Department or School",
         "information-sync": "The database synchronisation completed.<br>Please review it",
         "ios": "iOS",

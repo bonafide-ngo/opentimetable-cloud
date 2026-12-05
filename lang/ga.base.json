@@ -88,6 +88,8 @@
         "information-ie": "Tá an brabhsálaí IE (Internet Explorer) imithe i léig agus níl tacaíocht iomlán aige a thuilleadh.<br>Uasghrádaigh chuig brabhsálaí reatha le do thoil chun an feidhmchlár a úsáid",
         "information-masal-interaction-in-progress": "Bain úsáid as an fhuinneog fíordheimhnithe atá oscailte cheana féin",
         "information-masal-popup-window-error": "Lig do na fuinneoga aníos le do thoil (nó díchumasaigh bacóirí fuinneoga aníos) fíordheimhniú a dhéanamh",
+        "information-msal-nested-popup": "Ní mór síniú isteach a thosú ó phríomhfhuinneog an aip. Dún an fhuinneog fíordheimhnithe seo, fill ar an aip, agus bain triail eile as",
+        "information-msal-timeout": "Níorbh fhéidir linn an síniú isteach a chríochnú mar gur thóg sé ró-fhada freagra a fháil.<br>Seiceáil do nasc idirlín agus bain triail eile as",
         "information-no-classes": "B'fhéidir nach dtaispeánfar ranganna teagaisc agus praiticiúla. Téigh i dteagmháil leis an Roinn acadúil nó leis an Scoil ábhartha, le do thoil.",
         "information-sync": "Tá sioncrónú an bhunachair shonraí críochnaithe.<br>Déan athbhreithniú air le do thoil",
         "ios": "iOS",

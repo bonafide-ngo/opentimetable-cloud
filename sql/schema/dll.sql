@@ -10,6 +10,7 @@ SET time_zone = "+00:00";
 
 --
 -- Table structure for table `link_module`
+-- Match timeouts with validity.syncTimeout
 --
 
 CREATE TABLE link_module
@@ -19,6 +20,7 @@ CREATE TABLE link_module
 
 --
 -- Table structure for table `link_student`
+-- Match timeouts with validity.syncTimeout
 --
 
 CREATE TABLE link_student
@@ -28,6 +30,7 @@ CREATE TABLE link_student
 
 --
 -- Table structure for table `link_timetable`
+-- Match timeouts with validity.syncTimeout
 --
 
 CREATE TABLE link_timetable
